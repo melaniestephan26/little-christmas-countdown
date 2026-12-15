@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a101c">
+<title>A Little Christmas Countdown</title>
+<style>
+:root{
+  --bg:#3a101c;
+  --burgundy:#4a1422;
+  --red:#A6192E;
+  --cream:#fff7f3;
+  --soft:#f7e9e7;
+  --line:#a6192e;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse 72% 48% at 50% 34%,#762333 0%,#561827 48%,#310d19 100%);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;
+  background-image:radial-gradient(#f5d8d5 .55px,transparent .55px);
+  background-size:25px 25px;
+  mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+.snow{position:fixed;inset:-10vh 0 0;pointer-events:none;z-index:1;overflow:hidden}
+.flake{position:absolute;top:-15px;width:3px;height:3px;border-radius:50%;background:#fff7f3;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(115vh) translateX(24px)}}
+main{position:relative;z-index:2;width:min(100% - 34px,960px);margin:auto;padding:56px 0 58px;text-align:center}
+.top-mark{display:grid;place-items:center;margin:0 auto 25px;filter:drop-shadow(0 0 10px #a6192e55)}
+.eyebrow{font:700 13px/1.5 Arial,sans-serif;letter-spacing:.30em;text-transform:uppercase;color:var(--red);margin-bottom:24px}
+h1{font-weight:400;font-size:clamp(43px,8vw,76px);line-height:1.03;letter-spacing:-.045em;margin:0 auto 24px;color:var(--cream);text-shadow:0 4px 24px #1a050a66}
+h1 em{display:block;color:var(--red);font-weight:400;font-style:italic}
+.subtitle{font:17px/1.85 Arial,sans-serif;letter-spacing:.012em;color:#fff1ed;margin:0 auto;max-width:680px}
+.hello{display:block;font-size:1.48em;line-height:1.35;font-weight:700;margin:0 auto 12px;color:#fff8f5}
+.rule{width:92px;height:1px;background:linear-gradient(90deg,transparent,#a6192e,transparent);margin:38px auto 35px}
+.date-line{font:700 12px/1.7 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:var(--red);margin:0 auto 88px;max-width:650px}
+.doors-heading{font:12px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#f2d6d5;margin:0 auto 22px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;max-width:900px;margin:0 auto}
+.door{
+ position:relative;min-height:230px;border:1px solid #a94756;border-radius:5px;
+ background:linear-gradient(145deg,#792536 0%,#571827 58%,#3b111d 100%);
+ box-shadow:0 18px 42px #18050b66,inset 0 0 0 4px #f7d8d51a,inset 0 0 28px #1b060c55;
+ overflow:hidden;cursor:pointer;color:var(--cream);transition:transform .3s,box-shadow .3s,border-color .3s;
+ padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+}
+.door:before{content:"";position:absolute;inset:8px;border:1px solid #d18a9166;pointer-events:none}
+.door:after{content:"";position:absolute;top:0;left:-85%;width:45%;height:100%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#fff2,transparent);transition:left .7s}
+.door:not(:disabled):hover{transform:translateY(-5px);box-shadow:0 24px 48px #18050b88,0 0 20px #a6192e33}
+.door:not(:disabled):hover:after{left:145%}
+.door:disabled{cursor:not-allowed;opacity:.83;filter:saturate(.8)}
+.door-number{font:11px Arial,sans-serif;letter-spacing:.25em;color:#f2d5d4}
+.door-art{width:82px;height:82px;display:grid;place-items:center;filter:drop-shadow(0 8px 12px #1a050a88)}
+.door-art svg{width:100%;height:100%;overflow:visible}
+.door-label{font-size:21px;line-height:1.25;letter-spacing:.005em}
+.door-date{font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#f2d5d4;margin-top:7px}
+.door-status{font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#f4dfe0;margin-top:8px}
+.door.dinner{background:linear-gradient(145deg,#651d2c,#461321 65%,#310d19);border-style:dashed}
+.door.dinner .door-art{font:55px Georgia,serif;color:#f2d5d4}
+.footer-note{font:16px/1.8 Arial,sans-serif;color:#f2d9d8;letter-spacing:.025em;margin:54px auto 0;max-width:620px}
+.footer-note .heart{display:block;color:var(--red);font-size:25px;line-height:1.6}
+.signature{margin-top:74px;color:var(--cream);font:italic 34px Georgia,serif;text-align:center}
+.signature .made{display:block;font:700 13px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.modal{position:fixed;inset:0;z-index:5;background:#16050be8;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
+.modal.show{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.panel{position:relative;width:min(100%,560px);max-height:90vh;overflow:auto;padding:40px 30px 34px;border:1px solid #a94756;background:radial-gradient(ellipse at 50% 0%,#762333,#3a101c 78%);box-shadow:0 30px 90px #100309;text-align:center}
+.panel:before{content:"";position:absolute;inset:9px;border:1px solid #d18a9166;pointer-events:none}
+.close{position:absolute;right:18px;top:12px;background:none;border:0;color:var(--cream);font-size:30px;cursor:pointer}
+.panel-day{font:700 11px Arial,sans-serif;letter-spacing:.23em;color:#f1d4d4;text-transform:uppercase}
+.panel-art{width:120px;height:120px;margin:22px auto 12px}
+.panel-art svg{width:100%;height:100%}
+.panel h2{font-size:clamp(32px,7vw,46px);font-weight:400;margin:12px 0 16px;color:var(--cream)}
+.panel-message{font:17px/1.75 Arial,sans-serif;color:#fff1ed;white-space:pre-line}
+.panel-clue{margin:22px auto 0;padding:15px;border-top:1px solid #a94756;border-bottom:1px solid #a94756;color:#f2d5d4;font-style:italic;line-height:1.6}
+.gift-reveal{font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f4dfe0;margin-top:22px}
+.smallprint{font:11px Arial,sans-serif;color:#edcacc;margin-top:24px;letter-spacing:.04em}
+@media(max-width:700px){
+ main{padding-top:50px}
+ .top-mark{margin-bottom:23px}
+ .eyebrow{font-size:12px;margin-bottom:22px}
+ h1{font-size:clamp(43px,11vw,61px);margin-bottom:24px}
+ .subtitle{font-size:15px;line-height:1.85}
+ .hello{font-size:1.48em;margin-bottom:12px}
+ .rule{margin:34px auto 32px}
+ .date-line{font-size:11px;letter-spacing:.16em;margin-bottom:72px;padding:0 8px}
+ .doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .door{min-height:190px;padding:17px 9px}
+ .door-art{width:68px;height:68px}
+ .door-label{font-size:17px}
+ .door.dinner{grid-column:1/-1;min-height:166px}
+ .door.dinner .door-art{height:58px}
+ .footer-note{font-size:14px;margin-top:42px}
+ .signature{margin-top:60px;font-size:31px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+  <div class="top-mark" aria-hidden="true">
+    <svg viewBox="0 0 40 40" width="30" height="30" role="presentation">
+      <g stroke="#A6192E" stroke-width="1.8" stroke-linecap="round" fill="none">
+        <path d="M20 3v34M3 20h34M8 8l24 24M32 8L8 32"/>
+        <path d="M16 7l4-4 4 4M16 33l4 4 4-4M7 16l-4 4 4 4M33 16l4 4-4 4"/>
+      </g>
+      <circle cx="20" cy="20" r="2.2" fill="#fff7f3"/>
+    </svg>
+  </div>
+  <div class="eyebrow">Christmas 2026</div>
+  <h1>A Little Christmas<em>Countdown</em></h1>
+  <p class="subtitle"><span class="hello">Hello Samir 🫶🏻</span>Five days, five little surprises, just for you, until we celebrate Christmas together. ❤️</p>
+  <div class="rule"></div>
+  <div class="date-line">DECEMBER 16 · 18 · 20 · 22 · 24 · CHRISTMAS DINNER</div>
+
+  <section aria-label="Your Christmas surprises">
+    <p class="doors-heading">A little surprise, waiting behind every door</p>
+    <div class="doors" id="doors"></div>
+  </section>
+
+  <p class="footer-note">Five little surprises. One Christmas dinner to look forward to.<span class="heart">♥</span></p>
+  <div class="signature"><span class="made">Made with love</span>Melanie</div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="panel">
+  <button class="close" id="close" aria-label="Close">×</button>
+  <div class="panel-day" id="panelDay"></div>
+  <div class="panel-art" id="panelArt"></div>
+  <h2 id="modalTitle"></h2>
+  <div class="panel-message" id="panelMessage"></div>
+  <div class="panel-clue" id="panelClue"></div>
+  <div class="gift-reveal" id="panelGift"></div>
+  <div class="smallprint" id="panelSmallprint"></div>
+ </div>
+</div>
+
+<script>
+const TIME_ZONE='Asia/Beirut';
+// Add the confirmed dinner date here later, as YYYY-MM-DD. Until then the dinner tile stays locked.
+const CHRISTMAS_DINNER_DATE='';
+const gifts=[
+ {date:'2026-12-16',title:'A Little Matchy-Matchy',message:"I've got red, you got green! Your cosy Christmas mug for hot drinks ♥️",clue:'A little festive match, made just for us.',gift:'YOUR GREEN CHRISTMAS MUG',art:'mug'},
+ {date:'2026-12-18',title:'A Sweet Thing for You',message:'A little sweetness, just because. Enjoy every bite. 🍫',clue:'A little box of happiness.',gift:'YOUR CHOCOLATE BOX',art:'chocolate'},
+ {date:'2026-12-20',title:'A Little Car Refresh',message:'Time to give your favourite ride a little extra care. A proper refresh, inside and out.',clue:'Think polish, shine and a car that feels fresh again.',gift:'CAR DETAILING & POLISHING VOUCHER',art:'car'},
+ {date:'2026-12-22',title:'A Backpack Upgrade',message:"A new backpack to replace the one you've been carrying. A practical upgrade, picked just for you.",clue:'Something for all the things you take along.',gift:'YOUR NEW BACKPACK',art:'backpack'},
+ {date:'2026-12-24',title:'A New Look',message:'A little something to add to your wardrobe. I hope you love it as much as I loved picking it for you.',clue:'Something to wear, chosen with you in mind.',gift:'YOUR NEW OUTFIT',art:'outfit'}
+];
+const art={
+ mug:`<svg viewBox="0 0 120 120"><path d="M78 38h13a15 15 0 0 1 0 30H78" fill="none" stroke="#f5d7d6" stroke-width="7"/><path d="M20 32q0-8 9-8h50q9 0 9 8v51q0 11-11 11H31Q20 94 20 83Z" fill="#28734b" stroke="#f5d7d6" stroke-width="2.5"/><path d="M47 58l7-12 7 12 12 2-9 9 2 12-12-6-11 6 2-12-9-9Z" fill="#f5d7d6"/><path d="M43 18q-7-9 1-15M59 18q-7-9 1-15M73 18q-7-9 1-15" fill="none" stroke="#fff1ed" stroke-width="2" stroke-linecap="round"/></svg>`,
+ chocolate:`<svg viewBox="0 0 120 120"><rect x="16" y="30" width="88" height="65" rx="7" fill="#4c1a28" stroke="#f5d7d6" stroke-width="2.5"/><path d="M16 47h88M60 30v65" stroke="#f5d7d6" stroke-width="3"/><path d="M60 30c-28-27-39 1 0 14 39-13 28-41 0-14Z" fill="none" stroke="#f5d7d6" stroke-width="4"/><g fill="#A6192E" stroke="#f5d7d6" stroke-width="1.5"><rect x="29" y="58" width="22" height="23" rx="3"/><rect x="69" y="58" width="22" height="23" rx="3"/></g></svg>`,
+ car:`<svg viewBox="0 0 120 120"><path d="M18 70l8-25q3-9 13-9h42q10 0 15 10l7 24" fill="#A6192E" stroke="#f5d7d6" stroke-width="2.5"/><path d="M12 68h96v22H12Z" fill="#4b1725" stroke="#f5d7d6" stroke-width="2.5"/><path d="M34 43h46l9 21H26Z" fill="#f2c8c8" opacity=".85"/><circle cx="32" cy="91" r="10" fill="#241018" stroke="#f5d7d6" stroke-width="3"/><circle cx="88" cy="91" r="10" fill="#241018" stroke="#f5d7d6" stroke-width="3"/><path d="M15 27l4-7m8 10 4-7m67 4 4-7" stroke="#f5d7d6" stroke-width="3" stroke-linecap="round"/></svg>`,
+ backpack:`<svg viewBox="0 0 120 120"><path d="M36 33q0-19 24-19t24 19" fill="none" stroke="#f5d7d6" stroke-width="7"/><rect x="20" y="32" width="80" height="76" rx="13" fill="#3e1826" stroke="#f5d7d6" stroke-width="2.5"/><path d="M20 61h80M43 60v34q17 13 34 0V60" fill="#792536" stroke="#f5d7d6" stroke-width="2.5"/><path d="M50 48h20" stroke="#f5d7d6" stroke-width="3" stroke-linecap="round"/></svg>`,
+ outfit:`<svg viewBox="0 0 120 120"><path d="M36 20h48l13 22-13 17-8-9v55H44V50l-8 9-13-17Z" fill="#862633" stroke="#f5d7d6" stroke-width="2.5"/><path d="M36 20l24 17 24-17M60 37v68" fill="none" stroke="#f5d7d6" stroke-width="2.5"/><path d="M44 54h32" stroke="#f5d7d6" stroke-width="2"/></svg>`
+};
+function beirutToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function prettyDate(iso){if(!iso)return 'Date to be announced';return new Intl.DateTimeFormat('en',{month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(iso+'T00:00:00Z'))}
+function doorMarkup(item,index){
+ const unlocked=Boolean(item.date)&&beirutToday()>=item.date;
+ const button=document.createElement('button');
+ button.type='button';button.className='door'+(item.dinner?' dinner':'');button.disabled=!unlocked;
+ const dateLabel=item.date?prettyDate(item.date):'Date to be announced';
+ const status=unlocked?'OPEN · TAP TO REVEAL':`🔒 ${item.date?'OPENS '+prettyDate(item.date).toUpperCase():'WAITING FOR THE DATE'}`;
+ button.setAttribute('aria-label',`${item.title}. ${unlocked?'Open surprise':'Locked until '+dateLabel}`);
+ const visual=item.dinner?'<span class="door-art" aria-hidden="true">♥</span>':`<span class="door-art" aria-hidden="true">${art[item.art]}</span>`;
+ button.innerHTML=`<span class="door-number">${item.dinner?'A SPECIAL DATE':'GIFT 0'+(index+1)}</span>${visual}<span class="door-label">${item.title}</span><span class="door-date">${dateLabel}</span><span class="door-status">${status}</span>`;
+ if(unlocked)button.addEventListener('click',()=>openDoor(item,index));
+ return button;
+}
+function render(){
+ const root=document.getElementById('doors');root.innerHTML='';
+ gifts.forEach((gift,index)=>root.appendChild(doorMarkup(gift,index)));
+ const dinner={dinner:true,date:CHRISTMAS_DINNER_DATE||null,title:'Christmas Dinner',message:'Let’s make time for a lovely Christmas dinner together. Choose a place you’d love and make a reservation for us. ❤️',clue:'Our Christmas dinner date — looking forward to it.',gift:'OUR CHRISTMAS DINNER'};
+ root.appendChild(doorMarkup(dinner,5));
+}
+function openDoor(item,index){
+ document.getElementById('panelDay').textContent=(item.dinner?'A SPECIAL DATE':'GIFT 0'+(index+1))+' · '+prettyDate(item.date).toUpperCase();
+ document.getElementById('panelArt').innerHTML=item.dinner?'<div style="font:90px/120px Georgia;color:#f2d5d4">♥</div>':art[item.art];
+ document.getElementById('modalTitle').textContent=item.title;
+ document.getElementById('panelMessage').textContent=item.message;
+ document.getElementById('panelClue').textContent=item.clue;
+ document.getElementById('panelGift').textContent=item.gift;
+ document.getElementById('panelSmallprint').textContent=item.dinner?'A Christmas date, just for the two of us.':'Your next little surprise is waiting.';
+ document.getElementById('modal').classList.add('show');
+ document.getElementById('close').focus();
+}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('close').addEventListener('click',closeModal);
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+for(let i=0;i<28;i++){const f=document.createElement('i');f.className='flake';f.style.left=Math.random()*100+'%';f.style.animationDuration=(9+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.opacity=(.18+Math.random()*.48);document.getElementById('snow').appendChild(f)}
+render();
+</script>
+</body>
+</html>
